@@ -1,0 +1,73 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Location {
+  id          String @id @default(cuid())
+  name        String @unique
+  description String?
+  isActive    Boolean @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  // Relations
+  scans       RFIDScan[]
+  
+  @@map("locations")
+}
+
+model Box {
+  id          String @id @default(cuid())
+  boxId       String @unique // The physical box identifier (e.g., BOX-1001)
+  description String?
+  isActive    Boolean @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  // Relations
+  scans       RFIDScan[]
+  
+  @@map("boxes")
+}
+
+model RFIDScan {
+  id          String @id @default(cuid())
+  scanTime    DateTime @default(now())
+  status      String // "IN", "OUT", "DAMAGED"
+  notes       String?
+
+  // Foreign keys
+  boxId       String
+  locationId  String?
+
+  // Relations
+  box         Box @relation(fields: [boxId], references: [id])
+  location    Location? @relation(fields: [locationId], references: [id])
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("rfid_scans")
+}
+
+model User {
+  id          String @id @default(cuid())
+  username    String @unique
+  email       String @unique
+  password    String
+  role        String @default("USER") // "ADMIN", "USER"
+  isActive    Boolean @default(true)
+  lastLogin   DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("users")
+}

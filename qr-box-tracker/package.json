@@ -1,0 +1,39 @@
+{
+  "name": "qr-box-tracker",
+  "version": "1.0.0",
+  "description": "QR-based Box Tracking System with End User, Manufacturer, and Admin interfaces",
+  "main": "dist/server.js",
+  "scripts": {
+    "dev": "concurrently \"npm run server:dev\" \"npm run client:dev\"",
+    "server:dev": "cd backend && npm run dev",
+    "client:dev": "cd frontend && npm run dev",
+    "build": "npm run server:build && npm run client:build",
+    "server:build": "cd backend && npm run build",
+    "client:build": "cd frontend && npm run build",
+    "start": "cd backend && npm start",
+    "install:all": "npm install && cd backend && npm install && cd ../frontend && npm install",
+    "setup": "npm run install:all && npm run db:setup",
+    "db:setup": "cd backend && npm run db:migrate && npm run db:seed",
+    "test": "npm run server:test && npm run client:test",
+    "server:test": "cd backend && npm test",
+    "client:test": "cd frontend && npm test"
+  },
+  "keywords": [
+    "qr-code",
+    "box-tracking",
+    "delivery",
+    "logistics",
+    "mobile-app",
+    "react",
+    "node.js"
+  ],
+  "author": "QR Box Tracker Team",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  }
+}
